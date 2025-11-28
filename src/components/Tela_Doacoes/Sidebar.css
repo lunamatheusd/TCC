@@ -1,0 +1,117 @@
+.sidebar {
+  width: 256px;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.sidebar-logo {
+  height: 32px;
+  width: 32px;
+  border-radius: 999px;
+  background: #db2777;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-title {
+  margin-left: 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sidebar-nav {
+  padding: 16px;
+}
+
+.sidebar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-item-link {
+  display: flex;
+  align-items: center;
+  padding: 14px 10px; 
+  text-decoration: none;
+  color: #4b5563;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.sidebar-item-link:hover {
+  background: #f3f4f6;
+}
+
+.sidebar-item-label {
+  margin-left: 12px;
+  font-size: 14px;
+}
+
+.sidebar-icon {
+  color: #9ca3af;
+}
+
+.sidebar-item-active {
+  color: #db2777;
+  border-left: 4px solid #db2777;
+  padding-left: 12px;
+  margin-left: -12px;
+}
+
+.sidebar-icon-active {
+  color: #db2777;
+}
+
+
+/* Global responsive helpers */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  box-sizing: border-box;
+}
+
+/* responsive layout for sidebars + content */
+.app-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    order: 2;
+  }
+  .main-content {
+    order: 1;
+  }
+}
+
+/* make tables responsive */
+.table-responsive {
+  overflow-x: auto;
+}
+
+/* images scale */
+img {
+  max-width: 100%;
+  height: auto;
+  display:block;
+}

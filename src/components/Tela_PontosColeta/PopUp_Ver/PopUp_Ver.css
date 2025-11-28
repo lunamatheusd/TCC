@@ -1,0 +1,193 @@
+/* Overlay escurecido */
+.popup-overlay {
+  padding: 0;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Container principal */
+.popup {
+  background: #fff;
+  width: 700px;        /* aumentei ligeiramente para caber o layout melhor */
+  max-width: 95vw;
+  height: 520px;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* HEADER
+   Mantemos tudo em linha, título à esquerda e ações (editar + X) à direita */
+.popup-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;   /* o X ficará dentro desse padding no canto direito */
+  border-bottom: 1px solid #eee;
+}
+
+/* Título sempre à esquerda */
+.popup-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Ações -> empurradas para a direita do header */
+.popup-actions {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;  /* empurra as ações para o canto direito dentro do header */
+  align-items: center;
+}
+
+/* Botão editar */
+.edit-btn {
+  background: #db2777;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Botão de fechar (X) - na mesma linha, visual simples */
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+/* ---- BODY ---- */
+.popup-body {
+  display: flex;
+  flex-direction: row;   /* agora os detalhes ficam ao lado da imagem */
+  gap: 18px;
+  padding: 22px;
+  overflow: auto;
+}
+
+/* IMAGEM NO LADO ESQUERDO (mantive layout parecido à sua captura) */
+.popup-image-wrapper {
+  width: 260px;        /* fixa largura para a caixa de imagem */
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* imagem / placeholder */
+.popup-image-wrapper img,
+.popup-image-wrapper .placeholder {
+  width: 100%;
+  height: 180px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #e6e6e6;
+}
+
+.popup-image-wrapper .placeholder {
+  background: #f4f4f4;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#888;
+  padding: 12px;
+}
+
+/* DETALHES ao lado direito, ocupando todo o resto */
+.popup-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* linhas de detalhe */
+.detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.detail-row label {
+  color: #777;
+  font-size: 0.85rem;
+}
+
+.value {
+  color: #222;
+  font-size: 0.95rem;
+}
+
+/* grid para duas colunas dentro dos detalhes */
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.fullwidth {
+  grid-column: 1 / -1;
+}
+
+/* FOOTER */
+.popup-footer {
+  padding: 12px 22px;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-secondary {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: #db2777;
+  color: #db2777;
+}
+
+/* RESPONSIVO - reorganiza para coluna em telas pequenas */
+@media (max-width: 760px) {
+  .popup {
+    width: 95vw;
+    height: 90vh;
+  }
+
+  .popup-body {
+    flex-direction: column;
+  }
+
+  .popup-image-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .popup-image-wrapper img,
+  .popup-image-wrapper .placeholder {
+    max-width: 320px;
+    height: 200px;
+  }
+
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,101 @@
+.header-container {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 16px 24px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #111827;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.notification-btn {
+  background: none;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.notification-btn:hover {
+  color: #374151;
+}
+
+.profile-container {
+  display: flex;
+  align-items: center;
+}
+
+.profile-avatar {
+  height: 32px;
+  width: 32px;
+  border-radius: 999px;
+  background: #f3e8ff;
+  color: #db2777;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-name {
+  margin-left: 8px;
+  font-size: 14px;
+  color: #374151;
+}
+
+
+/* Global responsive helpers */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  box-sizing: border-box;
+}
+
+/* responsive layout for sidebars + content */
+.app-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    order: 2;
+  }
+  .main-content {
+    order: 1;
+  }
+}
+
+/* make tables responsive */
+.table-responsive {
+  overflow-x: auto;
+}
+
+/* images scale */
+img {
+  max-width: 100%;
+  height: auto;
+  display:block;
+}

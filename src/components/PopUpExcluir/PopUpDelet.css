@@ -1,0 +1,96 @@
+/* Overlay escurecido para o diálogo de confirmação de exclusão */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Container do diálogo de confirmação com tamanho reduzido */
+.popup-principal {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  width: 600px;
+  max-width: 95vw;
+  padding: 32px;
+  position: relative;
+
+  /* ALTURA REDUZIDA AQUI */
+  height: 300px !important;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabeçalho */
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.popup-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.popup-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #666;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* Conteúdo */
+.popup-content {
+  flex: 1;
+  text-align: center;
+}
+
+.popup-message {
+  font-size: 16px;
+  color: #333;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+
+/* Botões */
+.popup-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.popup-button {
+  padding: 10px 32px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.popup-button-confirm {
+  background-color: #db2777;
+  color: #fff;
+}
+
+.popup-button-cancel {
+  background-color: #f0f0f0;
+  color: #666;
+}
+
+.popup-button-cancel:hover {
+  color: #db2777
+}

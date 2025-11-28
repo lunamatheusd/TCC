@@ -1,0 +1,211 @@
+/* Overlay escurecido que cobre a tela inteira ao abrir o popup */
+.popup-overlay {
+  padding: 0;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Container principal do popup */
+.popup {
+  background: #fff;
+  width: min(92%, 980px);
+  max-height: 90vh;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.18);
+  overflow: hidden; /* FIX: o popup não rola, só o conteúdo */
+  display: flex;
+  flex-direction: column;
+  animation: popupPop 200ms cubic-bezier(.2,.9,.2,1);
+}
+
+/* HEADER */
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #eee;
+}
+
+.header-left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f0f0ff;
+  color: #6f42c1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.popup-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.popup-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.edit-btn {
+  background: #db2777;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+/* CORPO DO POPUP – AGORA É ELE QUE TEM SCROLL */
+.popup-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 18px 22px;
+  overflow-y: auto; /* FIX PRINCIPAL */
+}
+
+/* COLUNAS */
+.doa-body .detail-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid #eee;
+  padding: 8px 0;
+}
+
+.detail-row label {
+  color: #777;
+  font-size: 0.85rem;
+}
+
+.detail-row .value {
+  color: #222;
+  font-size: 0.95rem;
+}
+
+/* ocupa largura total */
+.fullwidth {
+  grid-column: 1 / -1;
+}
+
+.observations .value {
+  padding: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #e6f7ee;
+  color: #1b8f3a;
+  font-size: 0.85rem;
+}
+
+/* FOOTER – botão fechar agora fica AQUI */
+.popup-footer {
+  padding: 12px 22px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid #eee;
+}
+
+.btn-secondary {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* animações */
+@keyframes popupPop {
+  from { transform: translateY(8px) scale(.99); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+  .popup-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ajustes gerais responsivos */
+.popup {
+  width: min(720px, 95%);
+  max-width: 95%;
+  box-sizing: border-box;
+  margin: 16px;
+  max-height: calc(100vh - 40px);
+  overflow: hidden; /* reforço */
+}
+
+/* ensure form controls stretch */
+.popup .popup-field,
+.popup .popup-actions,
+.popup .popup-body {
+  width: 100%;
+}
+
+/* SMALL SCREENS */
+@media (max-width: 480px) {
+  .popup-overlay {
+    padding: 0;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+
+  .popup {
+    border-radius: 10px;
+    margin: 8px;
+    max-height: calc(100vh - 16px);
+  }
+
+  .popup-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* medium screens */
+@media (min-width: 481px) and (max-width: 900px) {
+  .popup {
+    width: min(650px, 90%);
+  }
+}
+
+/* botões touch-friendly */
+.popup button {
+  padding: 10px 14px;
+  min-height: 40px;
+}

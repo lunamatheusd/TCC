@@ -1,0 +1,60 @@
+.layout-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f7f7fb;
+}
+
+.layout-container > .sidebar {
+  flex: 0 0 250px; 
+  background: #fff;
+  border-right: 1px solid #e5e7eb;
+  height: auto;
+}
+
+.main-content {
+  flex: 1;
+  padding: 32px;
+  overflow: auto;
+}
+
+
+/* Global responsive helpers */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  box-sizing: border-box;
+}
+
+/* responsive layout for sidebars + content */
+.app-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    order: 2;
+  }
+  .main-content {
+    order: 1;
+  }
+}
+
+/* make tables responsive */
+.table-responsive {
+  overflow-x: auto;
+}
+
+/* images scale */
+img {
+  max-width: 100%;
+  height: auto;
+  display:block;
+}

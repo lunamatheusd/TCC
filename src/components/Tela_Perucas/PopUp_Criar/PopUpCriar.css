@@ -1,0 +1,230 @@
+
+.popup-overlay {
+  padding: 0;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+
+.popup-container {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  width: 650px;
+  max-width: 95vw;
+  padding: 32px 32px 24px 32px;
+  position: relative;
+  height: 570px;
+  overflow-y: auto;
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.popup-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.popup-subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-top: 4px;
+}
+
+.popup-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #666;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.popup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.popup-row {
+  display: flex;
+  gap: 24px;
+}
+
+.popup-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.popup-field label {
+  font-size: 14px;
+  color: #666;
+}
+
+.popup-field input,
+.popup-field select,
+.popup-field textarea {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #333;
+  background-color: #fff;
+}
+
+.popup-field input::placeholder {
+  color: #999;
+}
+
+.popup-field textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.image-upload {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.file-input-container {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+}
+
+.file-input-field {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #666;
+  background: #fff;
+}
+
+.novo-arquivo {
+  padding: 8px 16px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.popup-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.popup-cancel {
+  padding: 8px 16px;
+  background: #f5f5f5;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+}
+
+.popup-cancel:hover {
+  color: #db2777;
+}
+
+.popup-save {
+  padding: 8px 16px;
+  background: #db2777;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+
+/* --- Responsive adjustments for popups --- */
+.popup {
+  width: min(720px, 95%);
+  max-width: 95%;
+  box-sizing: border-box;
+  margin: 16px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+}
+
+/* ensure form controls stretch */
+.popup .popup-field,
+.popup .popup-actions,
+.popup .popup-body {
+  width: 100%;
+}
+
+.popup input[type="text"],
+.popup input[type="date"],
+.popup input[type="number"],
+.popup select,
+.popup textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* On very small screens, place popup near top and allow scrolling */
+@media (max-width: 480px) {
+
+  .popup-overlay {
+    padding: 0;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+
+  .popup {
+    border-radius: 10px;
+    margin: 8px;
+    max-height: calc(100vh - 16px);
+  }
+  .popup-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .popup-close {
+    font-size: 16px;
+  }
+}
+
+/* medium screens adjustments */
+@media (min-width: 481px) and (max-width: 900px) {
+  .popup {
+    width: min(650px, 90%);
+  }
+}
+
+/* make buttons touch-friendly */
+.popup button {
+  padding: 10px 14px;
+  min-height: 40px;
+}

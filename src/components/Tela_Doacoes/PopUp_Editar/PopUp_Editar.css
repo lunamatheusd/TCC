@@ -1,0 +1,155 @@
+/* Overlay escurecido para o formulário de edição de doação */
+
+.popup-overlay {
+  padding: 0;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+
+/* Container principal do formulário com layout responsivo */
+.popup {
+  background: #fff;
+  /* Um pouco menor que outros popups para atender ao pedido */
+  width: min(90%, 900px);
+  max-height: 88vh;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.14);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px; /* padding reduzido para layout mais compacto */
+  border-bottom: 1px solid #eee;
+}
+
+.popup-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #666;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.header-left { display:flex; gap:12px; align-items:center; }
+.avatar{ width:44px; height:44px; border-radius:50%; background:#f0f0ff; color:#6f42c1; display:flex; align-items:center; justify-content:center; font-weight:700; }
+.popup-title { margin: 0; font-size: 1.125rem; color: #222; font-weight: 600; }
+.popup-subtitle{ font-size:0.9rem; color:#777; margin-top:2px; }
+.popup-actions { display:flex; gap:8px; align-items:center; }
+.close-btn { background: transparent; border: none; font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 4px 8px; }
+
+.popup-body.edit-body { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px 18px; overflow:auto; }
+.form-col { display:flex; flex-direction:column; gap:8px; }
+
+.form-row { display:flex; flex-direction:column; gap:6px; }
+.form-row.fullwidth { grid-column: 1 / -1; }
+.form-row label { color:#555; font-size:0.85rem; }
+.form-row input, .form-row select, .form-row textarea {
+  padding:10px 12px;
+  border:1px solid #ccc;
+  border-radius:6px;
+  font-size:0.95rem;
+  background: #fff; /* garante fundo branco */
+  color: #111; /* garante texto em preto */
+}
+.form-row select { appearance: auto; }
+.form-row textarea { resize:vertical; }
+.check-row { display:flex; gap:18px; align-items:center; padding: 0; }
+.checkbox-label { display:flex; gap:8px; align-items:center; color:#555; }
+
+.popup-footer { padding: 10px 18px; display:flex; justify-content:flex-end; gap: 8px; border-top:1px solid #eee; }
+.btn-cancel { background:#fff; border:1px solid #ddd; padding:8px 14px; border-radius:6px; cursor:pointer; color:#111; }
+
+.btn-cancel:hover {
+    border-color: #db2777;
+    color: #db2777;
+}
+
+.btn-save { background: #db2777; color:#fff; border:none; padding:8px 14px; border-radius:8px; cursor:pointer; }
+
+@media (max-width: 760px) {
+  .popup-body.edit-body { grid-template-columns: 1fr; }
+  .check-row { flex-direction:column; align-items:flex-start; }
+}
+
+
+/* --- Responsive adjustments for popups --- */
+.popup {
+  width: min(720px, 95%);
+  max-width: 95%;
+  box-sizing: border-box;
+  margin: 16px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+}
+
+/* ensure form controls stretch */
+.popup .popup-field,
+.popup .popup-actions,
+.popup .popup-body {
+  width: 100%;
+}
+
+.popup input[type="text"],
+.popup input[type="date"],
+.popup input[type="number"],
+.popup select,
+.popup textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* On very small screens, place popup near top and allow scrolling */
+@media (max-width: 480px) {
+
+  .popup-overlay {
+    padding: 0;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+
+  .popup {
+    border-radius: 10px;
+    margin: 8px;
+    max-height: calc(100vh - 16px);
+  }
+  .popup-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .popup-close {
+    font-size: 16px;
+  }
+}
+
+/* medium screens adjustments */
+@media (min-width: 481px) and (max-width: 900px) {
+  .popup {
+    width: min(650px, 90%);
+  }
+}
+
+/* make buttons touch-friendly */
+.popup button {
+  padding: 10px 14px;
+  min-height: 40px;
+}

@@ -1,0 +1,206 @@
+:root{
+	--bg: #ffffff;     
+	--muted: #9aa0a6;   
+	--accent: #9b6cf6;  
+	--accent-2: #e9dfef;
+	--border: #e8e8e8; 
+	--pill: #f8e9b6;   
+}
+
+.bene-overlay{
+	position: fixed;
+	inset: 0;
+	background: rgba(0,0,0,0.35);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 9999;
+	padding: 24px;
+}
+
+.bene-modal{
+	width: 700px;     
+	background: var(--bg);        
+	border-radius: 6px;          
+	box-shadow: 0 10px 30px rgba(10,10,10,0.12); 
+	overflow: hidden;   
+	height: 520px;
+}
+
+.bene-header{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	padding: 20px 28px;
+	border-bottom: 1px solid var(--border);
+}
+
+.bene-title{
+	display:flex; 
+	align-items:center; 
+	gap:14px
+}
+
+.bene-avatar{
+	width:40px; 
+	height:40px; 
+	border-radius:50%; 
+	background:#f5f0ff; 
+	display:flex; 
+	align-items:center; 
+	justify-content:center; 
+	font-size:18px; 
+	color:var(--accent);
+}
+
+.bene-header h2{
+	margin:0; 
+	font-size:18px; 
+	font-weight:600
+}
+
+.bene-actions{
+	display:flex; 
+	gap:10px; 
+	align-items:center
+}
+
+.btn-edit{
+	background-color: #db2777;
+	color:white; 
+	border:none; 
+	padding:8px 14px; 
+	border-radius:8px; 
+	cursor:pointer; 
+	font-weight:600; box-shadow:none;
+}
+
+.btn-close{
+	background:transparent; 
+	border:none; 
+	font-size:22px; 
+	cursor:pointer; 
+	color:#777
+}
+
+.bene-body{
+	display:flex; gap:30px; padding:22px 28px; column-gap:40px;
+}
+
+.bene-column{
+	flex:1
+}
+
+.bene-row{
+	padding:14px 0; 
+	border-bottom:1px solid var(--border); 
+	display:flex; 
+	flex-direction:column
+}
+
+.bene-row:last-child{
+	border-bottom:0
+}
+
+.label{
+	font-size:12px; 
+	color:var(--muted); 
+	margin-bottom:8px
+}
+
+.value{
+	font-size:15px; 
+	color:#222
+}
+
+.btn-view{
+	background-color: #db2777; 
+	color:white; 
+	border:none; 
+	padding:8px 14px; 
+	border-radius:8px; 
+	cursor:pointer
+}
+
+.status-pill{
+	background:var(--pill); 
+	padding:6px 10px; 
+	border-radius:14px; 
+	font-weight:600; 
+	font-size:13px
+}
+
+@media (max-width:800px){
+	.bene-body{flex-direction:column}
+}
+
+
+
+/* --- Responsive adjustments for popups --- */
+.popup {
+  width: min(720px, 95%);
+  max-width: 95%;
+  box-sizing: border-box;
+  margin: 16px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+}
+
+/* ensure form controls stretch */
+.popup .popup-field,
+.popup .popup-actions,
+.popup .popup-body {
+  width: 100%;
+}
+
+.popup input[type="text"],
+.popup input[type="date"],
+.popup input[type="number"],
+.popup select,
+.popup textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* On very small screens, place popup near top and allow scrolling */
+@media (max-width: 480px) {
+
+  .popup-overlay {
+    padding: 0;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+
+  .popup {
+    border-radius: 10px;
+    margin: 8px;
+    max-height: calc(100vh - 16px);
+  }
+  .popup-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .popup-close {
+    font-size: 16px;
+  }
+}
+
+/* medium screens adjustments */
+@media (min-width: 481px) and (max-width: 900px) {
+  .popup {
+    width: min(650px, 90%);
+  }
+}
+
+/* make buttons touch-friendly */
+.popup button {
+  padding: 10px 14px;
+  min-height: 40px;
+}
