@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { LayoutDashboard, Users, Gift, Scissors, ShoppingBag, BarChart2, MapPin } from 'lucide-react';
+import { Users, Gift, Scissors, MapPin } from 'lucide-react';
 import './Sidebar.css';
 
 export function Sidebar() {
@@ -13,13 +13,10 @@ export function Sidebar() {
 
       <nav className="sidebar-nav">
         <ul className="sidebar-list">
-        <SidebarItem icon={<LayoutDashboard size={20} />} label="Dashboard" to="/dashboard" />
         <SidebarItem icon={<Users size={20} />} label="Beneficiários" to="/beneficiarios" />
         <SidebarItem icon={<Gift size={20} />} label="Doações" to="/doacoes" active />
         <SidebarItem icon={<Scissors size={20} />} label="Perucas" to="/perucas" />
-        <SidebarItem icon={<ShoppingBag size={20} />} label="Bazar" to="/bazar" />
-        <SidebarItem icon={<BarChart2 size={20} />} label="Relatórios" to="/relatorios" />
-        <SidebarItem icon={<MapPin size={20} />} label="Pontos de Coleta" to="/" />
+        <SidebarItem icon={<MapPin size={20} />} label="Pontos de Coleta" to="/pontocoleta" />
         </ul>
       </nav>
     </aside>
